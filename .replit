@@ -18,6 +18,10 @@ author = "agent"
 task = "workflow.run"
 args = "FastAPI Beast Demo"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Performance Benchmark"
+
 [[workflows.workflow]]
 name = "FastAPI Beast Demo"
 author = "agent"
@@ -25,6 +29,17 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "python demo.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Performance Benchmark"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python benchmark_comparison.py"
 
 [workflows.workflow.metadata]
 outputType = "console"
