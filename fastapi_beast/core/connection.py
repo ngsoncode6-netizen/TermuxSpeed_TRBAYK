@@ -48,7 +48,7 @@ class ConnectionPoolManager:
         # Default headers optimized for mobile
         self.session.headers.update({
             'User-Agent': 'FastAPI-Beast/1.0 (High-Performance-Client)',
-            'Accept-Encoding': 'gzip, deflate, br',
+            'Accept-Encoding': 'gzip, deflate',
             'Accept': '*/*',
             'Connection': 'keep-alive',
             'Keep-Alive': f'timeout={config.get("keep_alive_timeout")}'

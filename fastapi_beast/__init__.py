@@ -20,7 +20,7 @@ class FastAPIBeast:
         self.connection_manager = ConnectionPoolManager()
         self.rate_limiter = AdaptiveRateLimiter(requests_per_second=config.get('rate_limit_per_second'))
     
-    def request(self, url: str, method: str = 'GET', **kwargs):
+    def request(self, url: str, method: str = 'GET', timeout=None, **kwargs):
         """Make optimized HTTP request"""
         # Simple implementation for demo
         session = self.connection_manager.get_session()
@@ -32,8 +32,12 @@ class FastAPIBeast:
         if not self.rate_limiter.acquire(domain=domain):
             raise Exception("Rate limit exceeded")
         
-        # Make request
-        response = session.request(method, url, **kwargs)
+        # Set timeout - use provided timeout or config defaults
+        if timeout is None:
+            timeout = (config.get('connect_timeout'), config.get('read_timeout'))
+        
+        # Make request with timeout
+        response = session.request(method, url, timeout=timeout, **kwargs)
         
         # Update stats
         self.connection_manager.update_stats(

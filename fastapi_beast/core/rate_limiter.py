@@ -5,7 +5,7 @@ Intelligent rate limiter with adaptive algorithms
 import time
 import threading
 from collections import defaultdict, deque
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 class AdaptiveRateLimiter:
     """Adaptive rate limiter with domain-specific controls"""
@@ -25,7 +25,7 @@ class AdaptiveRateLimiter:
             'last_update': time.time()
         })
     
-    def acquire(self, domain: str = None, priority: int = 1) -> bool:
+    def acquire(self, domain: Optional[str] = None, priority: int = 1) -> bool:
         """Acquire token with priority and domain-specific limiting"""
         with self.lock:
             current_time = time.time()
@@ -90,7 +90,7 @@ class AdaptiveRateLimiter:
         """Get current effective rate limit"""
         return self.adaptive_limit
     
-    def reset_domain_limits(self, domain: str = None):
+    def reset_domain_limits(self, domain: Optional[str] = None):
         """Reset rate limits for specific domain or all domains"""
         if domain and domain in self.domain_limits:
             self.domain_limits[domain]['tokens'] = self.domain_limits[domain]['limit']

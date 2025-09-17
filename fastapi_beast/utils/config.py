@@ -5,7 +5,7 @@ Optimized for Termux ARM64 environment
 
 import os
 from enum import Enum
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 # Environment detection
 IS_TERMUX = os.path.exists('/data/data/com.termux') or 'TERMUX_VERSION' in os.environ
@@ -39,7 +39,7 @@ class ProcessingMode(Enum):
 class Config:
     """Configuration manager"""
     
-    def __init__(self, custom_config: Dict[str, Any] = None):
+    def __init__(self, custom_config: Optional[Dict[str, Any]] = None):
         self._config = DEFAULT_CONFIG.copy()
         if custom_config:
             self._config.update(custom_config)

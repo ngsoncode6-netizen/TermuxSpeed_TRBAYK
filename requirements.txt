@@ -10,7 +10,3 @@ idna>=3.3
 # aiofiles>=0.8.0
 # aiodns>=3.0.0
 # uvloop>=0.17.0  # May have ARM64 compatibility issues
-certifi
-charset-normalizer
-requests
-urllib3
